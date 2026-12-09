@@ -1,0 +1,205 @@
+:root {
+  --noite: #14102a;
+  --vinho: #5a1426;
+  --ouro: #d4a94e;
+  --ouro-claro: #f0d58c;
+  --creme: #f5ecd7;
+  --tinta: #2a2118;
+  --display: "Limelight", "Didot", serif;
+  --texto: "Cormorant Garamond", Georgia, serif;
+  --rotulo: "Josefin Sans", "Futura", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  font: 400 1.25rem/1.6 var(--texto);
+}
+a { color: inherit; }
+
+/* navegação */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(20, 16, 42, .94);
+  border-bottom: 1px solid var(--ouro);
+}
+.topo nav {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.8rem;
+  padding: .7rem 1rem;
+}
+.topo a {
+  font: 600 .78rem var(--rotulo); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ouro-claro); text-decoration: none;
+}
+.topo a:hover { color: #fff; }
+
+/* abertura */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 92vh; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 110%, var(--vinho) 0%, var(--noite) 65%);
+  color: var(--creme); text-align: center; padding: 4rem 1.5rem;
+}
+.sunburst {
+  position: absolute; inset: -50%;
+  background: repeating-conic-gradient(from 0deg at 50% 100%,
+    rgba(212,169,78,.13) 0deg 4deg, transparent 4deg 12deg);
+  transform: translateY(18%);
+}
+.hero-txt { position: relative; max-width: 48rem; }
+.sobre {
+  font: 600 .85rem var(--rotulo); letter-spacing: .4em; text-transform: uppercase;
+  color: var(--ouro); margin: 0 0 1.5rem;
+}
+h1 {
+  font: 400 clamp(2.6rem, 8vw, 5.6rem)/1.02 var(--display);
+  margin: 0; color: var(--ouro-claro);
+  text-shadow: 0 0 30px rgba(212,169,78,.35);
+}
+h1 span { color: var(--creme); font-size: 1.15em; }
+.regua {
+  display: flex; align-items: center; gap: 1rem; justify-content: center;
+  color: var(--ouro); margin: 1.6rem auto; max-width: 22rem;
+}
+.regua i { flex: 1; height: 1px; background: currentColor; }
+.lema { font-style: italic; font-size: 1.4rem; margin: 0 0 2.2rem; }
+.botao {
+  display: inline-block; padding: .9rem 2.2rem;
+  border: 1px solid var(--ouro); color: var(--ouro-claro); text-decoration: none;
+  font: 600 .85rem var(--rotulo); letter-spacing: .25em; text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+.botao:hover { background: var(--ouro); color: var(--noite); }
+
+/* seções */
+.secao { padding: 5.5rem 1.5rem; max-width: 70rem; margin: 0 auto; }
+.escura, .creme { max-width: none; }
+.escura { background: var(--noite); color: var(--creme); }
+.creme { background: #ebdfc2; }
+.escura > *, .creme > * { max-width: 70rem; margin-left: auto; margin-right: auto; }
+
+h2 {
+  font: 400 clamp(2rem, 5vw, 3.2rem)/1.1 var(--display);
+  text-align: center; margin: 0 0 3rem; color: var(--vinho);
+}
+.escura h2 { color: var(--ouro-claro); }
+h2 small {
+  display: block; margin-bottom: .6rem;
+  font: 600 .8rem var(--rotulo); letter-spacing: .35em; text-transform: uppercase;
+  color: var(--ouro);
+}
+h3 {
+  font: 600 .85rem var(--rotulo); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--vinho); margin: 0 0 .4rem;
+}
+.escura h3 { color: var(--ouro); }
+.intro { text-align: center; max-width: 40rem; margin-left: auto; margin-right: auto; font-style: italic; }
+
+/* história */
+.colunas { columns: 2 22rem; column-gap: 3rem; }
+.colunas p { margin: 0 0 1.2rem; break-inside: avoid-column; }
+.capitular::first-letter {
+  float: left; font: 4.2rem/0.85 var(--display); color: var(--vinho);
+  padding: .3rem .5rem 0 0;
+}
+blockquote {
+  margin: 3rem auto 0; max-width: 40rem; text-align: center;
+  font-size: 1.7rem; font-style: italic; color: var(--vinho);
+}
+cite {
+  display: block; margin-top: .8rem; font: 400 .85rem var(--rotulo);
+  letter-spacing: .08em; color: var(--tinta); font-style: normal;
+}
+
+/* números */
+.numeros {
+  list-style: none; padding: 0; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(212,169,78,.35); border: 1px solid rgba(212,169,78,.35);
+}
+.numeros li { background: var(--noite); padding: 2rem 1.5rem; text-align: center; }
+.numeros b {
+  display: block; font: 400 3.4rem/1 var(--display); color: var(--ouro-claro);
+  margin-bottom: .6rem;
+}
+.numeros span { font-size: 1.05rem; }
+.estados {
+  text-align: center; margin-top: 2.5rem;
+  font: 600 .8rem var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--ouro);
+}
+.nota { text-align: center; font-style: italic; opacity: .8; }
+
+/* linha do tempo */
+.linha { list-style: none; padding: 0; margin: 0 auto; max-width: 46rem; position: relative; }
+.linha::before {
+  content: ""; position: absolute; left: 6.5rem; top: .5rem; bottom: .5rem;
+  width: 1px; background: var(--ouro);
+}
+.linha li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 2rem; margin-bottom: 1.8rem; position: relative; }
+.linha li::after {
+  content: ""; position: absolute; left: calc(6.5rem - 5px); top: .55rem;
+  width: 11px; height: 11px; background: var(--vinho); transform: rotate(45deg);
+}
+.linha time { font: 400 1.25rem var(--display); color: var(--vinho); text-align: right; padding-right: 1.2rem; white-space: nowrap; }
+.linha p { margin: 0; }
+
+/* músicos */
+.naipes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem 2.5rem; margin-top: 2.5rem;
+}
+.naipes div { border-top: 1px solid var(--ouro); padding-top: .8rem; }
+.naipes p { margin: 0; }
+.arranjos { margin-top: 3rem; padding: 1.8rem 2rem; border: 1px solid var(--ouro); background: var(--creme); }
+.arranjos p { margin: .4rem 0 0; }
+.sub { text-align: center; margin-top: 3.5rem; }
+.cantores { text-align: center; font-size: 1.35rem; line-height: 1.9; max-width: 52rem; }
+
+/* discos */
+.discos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem; }
+.capa {
+  aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 1.2rem;
+  border: 1px solid var(--ouro); position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+.capa span {
+  position: relative; font: 400 1.7rem/1.15 var(--display); text-align: center; color: var(--creme);
+}
+.c1 { background: repeating-radial-gradient(circle at 50% 50%, var(--vinho) 0 10px, #6d1a30 10px 20px); }
+.c2 { background: repeating-linear-gradient(135deg, #1f2e5a 0 14px, #26376b 14px 28px); }
+.c3 { background: repeating-conic-gradient(from 0deg at 50% 100%, #9a7428 0 6deg, #b88c38 6deg 12deg); }
+.c3 span { color: var(--noite); }
+.c4 { background: repeating-linear-gradient(0deg, #2b2b2b 0 3px, #3a3a3a 3px 6px); }
+.meta { font: 400 .85rem/1.6 var(--rotulo); color: var(--ouro); letter-spacing: .04em; }
+.disco ol { padding-left: 1.4rem; margin: 0; font-size: 1.1rem; }
+.disco p { margin: 0 0 .8rem; }
+
+/* ouça */
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.links a {
+  display: block; padding: 1.5rem; text-decoration: none; text-align: center;
+  border: 1px solid var(--vinho); font: 400 1.6rem var(--display); color: var(--vinho);
+  transition: background .2s, color .2s;
+}
+.links a small { display: block; font: 400 1rem var(--texto); font-style: italic; color: var(--tinta); margin-top: .3rem; }
+.links a:hover { background: var(--vinho); color: var(--ouro-claro); }
+.links a:hover small { color: var(--creme); }
+
+/* rodapé */
+.rodape { background: var(--noite); color: var(--creme); padding: 3rem 1.5rem; text-align: center; font-size: 1rem; }
+.rodape p { max-width: 44rem; margin: 0 auto 1rem; }
+.rodape a { color: var(--ouro-claro); }
+
+@media (max-width: 600px) {
+  .numeros { grid-template-columns: repeat(2, 1fr); }
+  .numeros b { font-size: 2.6rem; }
+  .linha::before { left: 4.5rem; }
+  .linha li { grid-template-columns: 4.5rem 1fr; gap: 1.4rem; }
+  .linha li::after { left: calc(4.5rem - 5px); }
+  .linha time { font-size: .95rem; padding-right: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
