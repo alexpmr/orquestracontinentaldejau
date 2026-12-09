@@ -55,7 +55,7 @@
     <p>À la tête de tout se trouvait le chef d’orchestre et <em>crooner</em> Antonio Waldomiro de Oliveira, dont l’idéalisme, la persévérance et l’engagement dans la vie musicale de Jaú ont mené l’orchestre des pistes de danse de l’intérieur jusqu’aux studios et aux grandes radios de Rio de Janeiro.</p>
   </div>
   <figure class="foto-larga">
-    <img src="../img/orquestra-palco.jpg" alt="L’Orquestra Continental de Jaú sur scène, le chef en veste blanche au premier plan et les pupitres au nom de Continental Jaú" loading="lazy">
+    <img src="../img/cor/orquestra-palco.jpg" data-original="../img/orquestra-palco.jpg" alt="L’Orquestra Continental de Jaú sur scène, le chef en veste blanche au premier plan et les pupitres au nom de Continental Jaú" loading="lazy">
     <figcaption>Le chef Waldomiro de Oliveira devant l’orchestre, avec les pupitres « Continental Jaú ».</figcaption>
   </figure>
   <blockquote>« Il y avait un peu de Glenn Miller dans chacun d’eux. »<cite>Cristina Meneguello, historienne à l’Unicamp, à propos des orchestres de l’intérieur de l’État de São Paulo</cite></blockquote>
@@ -90,13 +90,14 @@
 
 <section id="fotos" class="secao escura">
   <h2><small>Chapitre IV</small>Album photo</h2>
+  <div class="aviso-cor"><p>Photos restaurées et colorisées numériquement. Les couleurs sont une estimation informatique, pas celles d’origine.</p><button type="button" id="alternar-cor" aria-pressed="false" data-ver-original="Voir les photos originales" data-ver-cor="Voir les photos colorisées">Voir les photos originales</button></div>
   <div class="galeria">
-    <figure class="g-larga"><img src="../img/orquestra-aviao.jpg" alt="Les musiciens posent avec leurs instruments sur l’aile de l’hydravion Jahú" loading="lazy"><figcaption>L’orchestre pose sur l’aile de l’hydravion <a href="https://www.joaoribeirodebarros.com.br/fr/">Jahú</a>, qui traversa l’Atlantique Sud en 1927 sous le commandement de João Ribeiro de Barros, natif de Jaú.</figcaption></figure>
-    <figure><img src="../img/baile-salao.jpg" alt="Salle comble de couples dansant lors d’un bal de gala" loading="lazy"><figcaption>Salle comble un soir de bal.</figcaption></figure>
-    <figure><img src="../img/onibus.jpg" alt="Les musiciens réunis à côté de l’autocar de l’orchestre, bagages sur le toit" loading="lazy"><figcaption>Les musiciens et l’autocar, qui appartenait lui aussi à la coopérative.</figcaption></figure>
-    <figure><img src="../img/maestro-homenagem.jpg" alt="Le chef, en veste blanche, reçoit un cadeau pendant un bal" loading="lazy"><figcaption>Le chef Waldomiro reçoit un hommage pendant un bal.</figcaption></figure>
-    <figure class="topo-foto"><img src="../img/maestro-onibus.jpg" alt="Le chef, en veste blanche, à la porte de l’autocar à côté de l’animateur Abelardo Barbosa, dit Chacrinha, costumé et tenant une lyre" loading="lazy"><figcaption>Avec l’animateur Abelardo Barbosa, dit Chacrinha.</figcaption></figure>
-    <figure class="g-larga"><img src="../img/orquestra-hangar.jpg" alt="L’orchestre au complet en formation devant l’hydravion Jahú" loading="lazy"><figcaption>L’orchestre au complet devant l’hydravion Jahú.</figcaption></figure>
+    <figure class="g-larga"><img src="../img/cor/orquestra-aviao.jpg" data-original="../img/orquestra-aviao.jpg" alt="Les musiciens posent avec leurs instruments sur l’aile de l’hydravion Jahú" loading="lazy"><figcaption>L’orchestre pose sur l’aile de l’hydravion <a href="https://www.joaoribeirodebarros.com.br/fr/">Jahú</a>, qui traversa l’Atlantique Sud en 1927 sous le commandement de João Ribeiro de Barros, natif de Jaú.</figcaption></figure>
+    <figure><img src="../img/cor/baile-salao.jpg" data-original="../img/baile-salao.jpg" alt="Salle comble de couples dansant lors d’un bal de gala" loading="lazy"><figcaption>Salle comble un soir de bal.</figcaption></figure>
+    <figure><img src="../img/cor/onibus.jpg" data-original="../img/onibus.jpg" alt="Les musiciens réunis à côté de l’autocar de l’orchestre, bagages sur le toit" loading="lazy"><figcaption>Les musiciens et l’autocar, qui appartenait lui aussi à la coopérative.</figcaption></figure>
+    <figure><img src="../img/cor/maestro-homenagem.jpg" data-original="../img/maestro-homenagem.jpg" alt="Le chef, en veste blanche, reçoit un cadeau pendant un bal" loading="lazy"><figcaption>Le chef Waldomiro reçoit un hommage pendant un bal.</figcaption></figure>
+    <figure class="topo-foto"><img src="../img/cor/maestro-onibus.jpg" data-original="../img/maestro-onibus.jpg" alt="Le chef, en veste blanche, à la porte de l’autocar à côté de l’animateur Abelardo Barbosa, dit Chacrinha, costumé et tenant une lyre" loading="lazy"><figcaption>Avec l’animateur Abelardo Barbosa, dit Chacrinha.</figcaption></figure>
+    <figure class="g-larga"><img src="../img/cor/orquestra-hangar.jpg" data-original="../img/orquestra-hangar.jpg" alt="L’orchestre au complet en formation devant l’hydravion Jahú" loading="lazy"><figcaption>L’orchestre au complet devant l’hydravion Jahú.</figcaption></figure>
   </div>
 </section>
 
@@ -232,6 +233,20 @@
   });
   player.addEventListener('play', () => document.body.classList.add('tocando-agora'));
   player.addEventListener('pause', () => document.body.classList.remove('tocando-agora'));
+  // fotos coloridas x originais
+  const alternar = document.getElementById('alternar-cor');
+  function mostrarOriginais(orig) {
+    document.querySelectorAll('img[data-original]').forEach(i => {
+      if (!i.dataset.cor) i.dataset.cor = i.getAttribute('src');
+      i.src = orig ? i.dataset.original : i.dataset.cor;
+    });
+    document.body.classList.toggle('fotos-originais', orig);
+    alternar.textContent = orig ? alternar.dataset.verCor : alternar.dataset.verOriginal;
+    alternar.setAttribute('aria-pressed', orig);
+    try { localStorage.setItem('fotos-originais', orig ? '1' : ''); } catch (e) {}
+  }
+  alternar.addEventListener('click', () => mostrarOriginais(!document.body.classList.contains('fotos-originais')));
+  try { if (localStorage.getItem('fotos-originais')) mostrarOriginais(true); } catch (e) {}
 </script>
 
 </body>
