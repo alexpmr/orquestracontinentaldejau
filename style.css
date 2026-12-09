@@ -205,7 +205,6 @@ figcaption { font-size: 1rem; font-style: italic; margin-top: .6rem; text-align:
 .foto-larga img { border: 1px solid var(--ouro); box-shadow: 0 12px 30px rgba(0,0,0,.25); filter: sepia(.25); }
 .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
 .galeria .topo-foto img { object-position: 50% 0; }
-.galeria .inteira img { object-fit: contain; background: #000; }
 @media (max-width: 700px) { .galeria { grid-template-columns: 1fr; } }
 .galeria img {
   aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--ouro);
