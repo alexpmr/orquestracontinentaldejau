@@ -248,3 +248,4 @@ img.capa { width: 100%; object-fit: cover; }
 .faixas span { font: 400 .8rem var(--rotulo); color: var(--ouro); }
 @media (max-width: 760px) { .vitrola { grid-template-columns: 1fr; padding: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .disco-gira { animation: none; } }
+.galeria figcaption a { color: var(--ouro-claro); }
