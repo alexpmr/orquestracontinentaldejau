@@ -55,7 +55,7 @@
     <p>À frente de tudo estava o maestro e <em>crooner</em> Antonio Waldomiro de Oliveira, que pelo idealismo, perseverança e atuação nos movimentos musicais de Jaú conduziu a orquestra das pistas do interior aos estúdios e às grandes rádios do Rio de Janeiro.</p>
   </div>
   <figure class="foto-larga">
-    <img src="img/orquestra-palco.jpg" alt="A Orquestra Continental de Jaú no palco, com o maestro de paletó branco à frente e as estantes com o nome Continental Jaú" loading="lazy">
+    <img src="img/cor/orquestra-palco.jpg" data-original="img/orquestra-palco.jpg" alt="A Orquestra Continental de Jaú no palco, com o maestro de paletó branco à frente e as estantes com o nome Continental Jaú" loading="lazy">
     <figcaption>O maestro Waldomiro de Oliveira à frente da orquestra, com as estantes “Continental Jaú”.</figcaption>
   </figure>
   <blockquote>“Havia um quê de Glenn Miller em cada uma delas.”<cite>Cristina Meneguello, historiadora da Unicamp, sobre as orquestras do interior paulista</cite></blockquote>
@@ -90,13 +90,14 @@
 
 <section id="fotos" class="secao escura">
   <h2><small>Capítulo IV</small>Álbum de fotos</h2>
+  <div class="aviso-cor"><p>Fotos restauradas e colorizadas digitalmente. As cores são uma estimativa feita por computador, não as originais.</p><button type="button" id="alternar-cor" aria-pressed="false" data-ver-original="Ver fotos originais" data-ver-cor="Ver fotos coloridas">Ver fotos originais</button></div>
   <div class="galeria">
-    <figure class="g-larga"><img src="img/orquestra-aviao.jpg" alt="Os músicos posam com seus instrumentos sobre a asa do hidroavião Jahú" loading="lazy"><figcaption>A orquestra posa sobre a asa do hidroavião <a href="https://www.joaoribeirodebarros.com.br/">Jahú</a>, que cruzou o Atlântico Sul em 1927 sob o comando do jauense João Ribeiro de Barros.</figcaption></figure>
-    <figure><img src="img/baile-salao.jpg" alt="Salão lotado de casais dançando em um baile de gala" loading="lazy"><figcaption>Salão cheio em noite de baile.</figcaption></figure>
-    <figure><img src="img/onibus.jpg" alt="Os músicos reunidos ao lado do ônibus da orquestra, com bagagem no teto" loading="lazy"><figcaption>Os músicos e o ônibus, que também pertencia à cooperativa.</figcaption></figure>
-    <figure><img src="img/maestro-homenagem.jpg" alt="O maestro, de paletó branco, recebe um presente durante um baile" loading="lazy"><figcaption>O maestro Waldomiro recebe uma homenagem durante um baile.</figcaption></figure>
-    <figure class="topo-foto"><img src="img/maestro-onibus.jpg" alt="O maestro, de paletó branco, na porta do ônibus ao lado de um folião fantasiado com uma lira" loading="lazy"><figcaption>Na porta do ônibus, com um folião fantasiado.</figcaption></figure>
-    <figure class="g-larga"><img src="img/orquestra-hangar.jpg" alt="A orquestra completa em formação diante do hidroavião Jahú" loading="lazy"><figcaption>Formação completa da orquestra diante do hidroavião Jahú.</figcaption></figure>
+    <figure class="g-larga"><img src="img/cor/orquestra-aviao.jpg" data-original="img/orquestra-aviao.jpg" alt="Os músicos posam com seus instrumentos sobre a asa do hidroavião Jahú" loading="lazy"><figcaption>A orquestra posa sobre a asa do hidroavião <a href="https://www.joaoribeirodebarros.com.br/">Jahú</a>, que cruzou o Atlântico Sul em 1927 sob o comando do jauense João Ribeiro de Barros.</figcaption></figure>
+    <figure><img src="img/cor/baile-salao.jpg" data-original="img/baile-salao.jpg" alt="Salão lotado de casais dançando em um baile de gala" loading="lazy"><figcaption>Salão cheio em noite de baile.</figcaption></figure>
+    <figure><img src="img/cor/onibus.jpg" data-original="img/onibus.jpg" alt="Os músicos reunidos ao lado do ônibus da orquestra, com bagagem no teto" loading="lazy"><figcaption>Os músicos e o ônibus, que também pertencia à cooperativa.</figcaption></figure>
+    <figure><img src="img/cor/maestro-homenagem.jpg" data-original="img/maestro-homenagem.jpg" alt="O maestro, de paletó branco, recebe um presente durante um baile" loading="lazy"><figcaption>O maestro Waldomiro recebe uma homenagem durante um baile.</figcaption></figure>
+    <figure class="topo-foto"><img src="img/cor/maestro-onibus.jpg" data-original="img/maestro-onibus.jpg" alt="O maestro, de paletó branco, na porta do ônibus ao lado do apresentador Abelardo Barbosa, o Chacrinha, fantasiado e com uma lira" loading="lazy"><figcaption>Com o apresentador Abelardo Barbosa, o Chacrinha.</figcaption></figure>
+    <figure class="g-larga"><img src="img/cor/orquestra-hangar.jpg" data-original="img/orquestra-hangar.jpg" alt="A orquestra completa em formação diante do hidroavião Jahú" loading="lazy"><figcaption>Formação completa da orquestra diante do hidroavião Jahú.</figcaption></figure>
   </div>
 </section>
 
@@ -232,6 +233,20 @@
   });
   player.addEventListener('play', () => document.body.classList.add('tocando-agora'));
   player.addEventListener('pause', () => document.body.classList.remove('tocando-agora'));
+  // fotos coloridas x originais
+  const alternar = document.getElementById('alternar-cor');
+  function mostrarOriginais(orig) {
+    document.querySelectorAll('img[data-original]').forEach(i => {
+      if (!i.dataset.cor) i.dataset.cor = i.getAttribute('src');
+      i.src = orig ? i.dataset.original : i.dataset.cor;
+    });
+    document.body.classList.toggle('fotos-originais', orig);
+    alternar.textContent = orig ? alternar.dataset.verCor : alternar.dataset.verOriginal;
+    alternar.setAttribute('aria-pressed', orig);
+    try { localStorage.setItem('fotos-originais', orig ? '1' : ''); } catch (e) {}
+  }
+  alternar.addEventListener('click', () => mostrarOriginais(!document.body.classList.contains('fotos-originais')));
+  try { if (localStorage.getItem('fotos-originais')) mostrarOriginais(true); } catch (e) {}
 </script>
 
 </body>

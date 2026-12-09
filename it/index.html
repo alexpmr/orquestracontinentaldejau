@@ -55,7 +55,7 @@
     <p>Alla guida di tutto c’era il maestro e <em>crooner</em> Antonio Waldomiro de Oliveira, che con idealismo, perseveranza e impegno nella vita musicale di Jaú portò l’orchestra dalle piste da ballo dell’entroterra agli studi e alle grandi radio di Rio de Janeiro.</p>
   </div>
   <figure class="foto-larga">
-    <img src="../img/orquestra-palco.jpg" alt="L’Orquestra Continental de Jaú sul palco, con il maestro in giacca bianca davanti e i leggii con il nome Continental Jaú" loading="lazy">
+    <img src="../img/cor/orquestra-palco.jpg" data-original="../img/orquestra-palco.jpg" alt="L’Orquestra Continental de Jaú sul palco, con il maestro in giacca bianca davanti e i leggii con il nome Continental Jaú" loading="lazy">
     <figcaption>Il maestro Waldomiro de Oliveira alla guida dell’orchestra, con i leggii “Continental Jaú”.</figcaption>
   </figure>
   <blockquote>“C’era un tocco di Glenn Miller in ognuna di esse.”<cite>Cristina Meneguello, storica dell’Unicamp, sulle orchestre dell’entroterra di San Paolo</cite></blockquote>
@@ -90,13 +90,14 @@
 
 <section id="fotos" class="secao escura">
   <h2><small>Capitolo IV</small>Album fotografico</h2>
+  <div class="aviso-cor"><p>Foto restaurate e colorizzate digitalmente. I colori sono una stima fatta al computer, non quelli originali.</p><button type="button" id="alternar-cor" aria-pressed="false" data-ver-original="Vedi le foto originali" data-ver-cor="Vedi le foto a colori">Vedi le foto originali</button></div>
   <div class="galeria">
-    <figure class="g-larga"><img src="../img/orquestra-aviao.jpg" alt="I musicisti posano con i loro strumenti sull’ala dell’idrovolante Jahú" loading="lazy"><figcaption>L’orchestra posa sull’ala dell’idrovolante <a href="https://www.joaoribeirodebarros.com.br/it/">Jahú</a>, che attraversò l’Atlantico del Sud nel 1927 al comando di João Ribeiro de Barros, nato a Jaú.</figcaption></figure>
-    <figure><img src="../img/baile-salao.jpg" alt="Salone gremito di coppie che ballano a un ballo di gala" loading="lazy"><figcaption>Salone pieno in una serata di ballo.</figcaption></figure>
-    <figure><img src="../img/onibus.jpg" alt="I musicisti riuniti accanto al pullman dell’orchestra, con i bagagli sul tetto" loading="lazy"><figcaption>I musicisti e il pullman, che apparteneva anch’esso alla cooperativa.</figcaption></figure>
-    <figure><img src="../img/maestro-homenagem.jpg" alt="Il maestro, in giacca bianca, riceve un regalo durante un ballo" loading="lazy"><figcaption>Il maestro Waldomiro riceve un omaggio durante un ballo.</figcaption></figure>
-    <figure class="topo-foto"><img src="../img/maestro-onibus.jpg" alt="Il maestro, in giacca bianca, alla porta del pullman accanto a un festaiolo in costume con una lira" loading="lazy"><figcaption>Alla porta del pullman, con un festaiolo in costume.</figcaption></figure>
-    <figure class="g-larga"><img src="../img/orquestra-hangar.jpg" alt="L’orchestra al completo schierata davanti all’idrovolante Jahú" loading="lazy"><figcaption>L’orchestra al completo davanti all’idrovolante Jahú.</figcaption></figure>
+    <figure class="g-larga"><img src="../img/cor/orquestra-aviao.jpg" data-original="../img/orquestra-aviao.jpg" alt="I musicisti posano con i loro strumenti sull’ala dell’idrovolante Jahú" loading="lazy"><figcaption>L’orchestra posa sull’ala dell’idrovolante <a href="https://www.joaoribeirodebarros.com.br/it/">Jahú</a>, che attraversò l’Atlantico del Sud nel 1927 al comando di João Ribeiro de Barros, nato a Jaú.</figcaption></figure>
+    <figure><img src="../img/cor/baile-salao.jpg" data-original="../img/baile-salao.jpg" alt="Salone gremito di coppie che ballano a un ballo di gala" loading="lazy"><figcaption>Salone pieno in una serata di ballo.</figcaption></figure>
+    <figure><img src="../img/cor/onibus.jpg" data-original="../img/onibus.jpg" alt="I musicisti riuniti accanto al pullman dell’orchestra, con i bagagli sul tetto" loading="lazy"><figcaption>I musicisti e il pullman, che apparteneva anch’esso alla cooperativa.</figcaption></figure>
+    <figure><img src="../img/cor/maestro-homenagem.jpg" data-original="../img/maestro-homenagem.jpg" alt="Il maestro, in giacca bianca, riceve un regalo durante un ballo" loading="lazy"><figcaption>Il maestro Waldomiro riceve un omaggio durante un ballo.</figcaption></figure>
+    <figure class="topo-foto"><img src="../img/cor/maestro-onibus.jpg" data-original="../img/maestro-onibus.jpg" alt="Il maestro, in giacca bianca, alla porta del pullman accanto al presentatore Abelardo Barbosa, detto Chacrinha, in costume con una lira" loading="lazy"><figcaption>Con il presentatore Abelardo Barbosa, detto Chacrinha.</figcaption></figure>
+    <figure class="g-larga"><img src="../img/cor/orquestra-hangar.jpg" data-original="../img/orquestra-hangar.jpg" alt="L’orchestra al completo schierata davanti all’idrovolante Jahú" loading="lazy"><figcaption>L’orchestra al completo davanti all’idrovolante Jahú.</figcaption></figure>
   </div>
 </section>
 
@@ -232,6 +233,20 @@
   });
   player.addEventListener('play', () => document.body.classList.add('tocando-agora'));
   player.addEventListener('pause', () => document.body.classList.remove('tocando-agora'));
+  // fotos coloridas x originais
+  const alternar = document.getElementById('alternar-cor');
+  function mostrarOriginais(orig) {
+    document.querySelectorAll('img[data-original]').forEach(i => {
+      if (!i.dataset.cor) i.dataset.cor = i.getAttribute('src');
+      i.src = orig ? i.dataset.original : i.dataset.cor;
+    });
+    document.body.classList.toggle('fotos-originais', orig);
+    alternar.textContent = orig ? alternar.dataset.verCor : alternar.dataset.verOriginal;
+    alternar.setAttribute('aria-pressed', orig);
+    try { localStorage.setItem('fotos-originais', orig ? '1' : ''); } catch (e) {}
+  }
+  alternar.addEventListener('click', () => mostrarOriginais(!document.body.classList.contains('fotos-originais')));
+  try { if (localStorage.getItem('fotos-originais')) mostrarOriginais(true); } catch (e) {}
 </script>
 
 </body>

@@ -259,3 +259,18 @@ img.capa { width: 100%; object-fit: cover; }
 .topo .idiomas a { letter-spacing: .1em; padding: 0 .25rem; opacity: .65; }
 .topo .idiomas a[aria-current="page"] { opacity: 1; color: #fff; border-bottom: 1px solid var(--ouro); }
 @media (max-width: 600px) { .idiomas { margin-left: 0; padding-left: 0; border-left: 0; } }
+
+/* fotos coloridas x originais */
+.galeria img, .foto-larga img { filter: none; }
+.fotos-originais .galeria img { filter: sepia(.2) grayscale(.2); }
+.fotos-originais .foto-larga img { filter: sepia(.25); }
+.aviso-cor {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.5rem;
+  margin-bottom: 2.5rem; text-align: center;
+}
+.aviso-cor p { margin: 0; font-size: 1rem; font-style: italic; opacity: .85; max-width: 36rem; }
+.aviso-cor button {
+  background: none; border: 1px solid var(--ouro); color: var(--ouro-claro); cursor: pointer;
+  padding: .55rem 1.2rem; font: 600 .75rem var(--rotulo); letter-spacing: .2em; text-transform: uppercase;
+}
+.aviso-cor button:hover { background: var(--ouro); color: var(--noite); }

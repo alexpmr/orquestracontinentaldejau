@@ -55,7 +55,7 @@
     <p>At the head of it all was the conductor and <em>crooner</em> Antonio Waldomiro de Oliveira, whose idealism, perseverance and role in Jaú’s musical life carried the orchestra from inland dance floors to the studios and the great radio stations of Rio de Janeiro.</p>
   </div>
   <figure class="foto-larga">
-    <img src="../img/orquestra-palco.jpg" alt="The Orquestra Continental de Jaú on stage, with the conductor in a white jacket in front and music stands bearing the name Continental Jaú" loading="lazy">
+    <img src="../img/cor/orquestra-palco.jpg" data-original="../img/orquestra-palco.jpg" alt="The Orquestra Continental de Jaú on stage, with the conductor in a white jacket in front and music stands bearing the name Continental Jaú" loading="lazy">
     <figcaption>Conductor Waldomiro de Oliveira leading the orchestra, behind the “Continental Jaú” music stands.</figcaption>
   </figure>
   <blockquote>“There was a touch of Glenn Miller in every one of them.”<cite>Cristina Meneguello, historian at Unicamp, on the orchestras of inland São Paulo</cite></blockquote>
@@ -90,13 +90,14 @@
 
 <section id="fotos" class="secao escura">
   <h2><small>Chapter IV</small>Photo album</h2>
+  <div class="aviso-cor"><p>Photos digitally restored and colourized. The colours are a computer estimate, not the originals.</p><button type="button" id="alternar-cor" aria-pressed="false" data-ver-original="Show original photos" data-ver-cor="Show colourized photos">Show original photos</button></div>
   <div class="galeria">
-    <figure class="g-larga"><img src="../img/orquestra-aviao.jpg" alt="The musicians pose with their instruments on the wing of the Jahú seaplane" loading="lazy"><figcaption>The orchestra poses on the wing of the <a href="https://www.joaoribeirodebarros.com.br/en/">Jahú</a> seaplane, which crossed the South Atlantic in 1927 under the command of Jaú-born João Ribeiro de Barros.</figcaption></figure>
-    <figure><img src="../img/baile-salao.jpg" alt="Crowded ballroom with couples dancing at a gala ball" loading="lazy"><figcaption>A full ballroom on a dance night.</figcaption></figure>
-    <figure><img src="../img/onibus.jpg" alt="The musicians gathered beside the orchestra’s bus, with luggage on the roof" loading="lazy"><figcaption>The musicians and the bus, which also belonged to the cooperative.</figcaption></figure>
-    <figure><img src="../img/maestro-homenagem.jpg" alt="The conductor, in a white jacket, receives a gift during a ball" loading="lazy"><figcaption>Conductor Waldomiro is honoured during a ball.</figcaption></figure>
-    <figure class="topo-foto"><img src="../img/maestro-onibus.jpg" alt="The conductor, in a white jacket, at the bus door beside a costumed reveller holding a lyre" loading="lazy"><figcaption>At the bus door, with a costumed reveller.</figcaption></figure>
-    <figure class="g-larga"><img src="../img/orquestra-hangar.jpg" alt="The full orchestra lined up in front of the Jahú seaplane" loading="lazy"><figcaption>The full orchestra in front of the Jahú seaplane.</figcaption></figure>
+    <figure class="g-larga"><img src="../img/cor/orquestra-aviao.jpg" data-original="../img/orquestra-aviao.jpg" alt="The musicians pose with their instruments on the wing of the Jahú seaplane" loading="lazy"><figcaption>The orchestra poses on the wing of the <a href="https://www.joaoribeirodebarros.com.br/en/">Jahú</a> seaplane, which crossed the South Atlantic in 1927 under the command of Jaú-born João Ribeiro de Barros.</figcaption></figure>
+    <figure><img src="../img/cor/baile-salao.jpg" data-original="../img/baile-salao.jpg" alt="Crowded ballroom with couples dancing at a gala ball" loading="lazy"><figcaption>A full ballroom on a dance night.</figcaption></figure>
+    <figure><img src="../img/cor/onibus.jpg" data-original="../img/onibus.jpg" alt="The musicians gathered beside the orchestra’s bus, with luggage on the roof" loading="lazy"><figcaption>The musicians and the bus, which also belonged to the cooperative.</figcaption></figure>
+    <figure><img src="../img/cor/maestro-homenagem.jpg" data-original="../img/maestro-homenagem.jpg" alt="The conductor, in a white jacket, receives a gift during a ball" loading="lazy"><figcaption>Conductor Waldomiro is honoured during a ball.</figcaption></figure>
+    <figure class="topo-foto"><img src="../img/cor/maestro-onibus.jpg" data-original="../img/maestro-onibus.jpg" alt="The conductor, in a white jacket, at the bus door beside TV host Abelardo Barbosa, known as Chacrinha, in costume and holding a lyre" loading="lazy"><figcaption>With TV host Abelardo Barbosa, known as Chacrinha.</figcaption></figure>
+    <figure class="g-larga"><img src="../img/cor/orquestra-hangar.jpg" data-original="../img/orquestra-hangar.jpg" alt="The full orchestra lined up in front of the Jahú seaplane" loading="lazy"><figcaption>The full orchestra in front of the Jahú seaplane.</figcaption></figure>
   </div>
 </section>
 
@@ -232,6 +233,20 @@
   });
   player.addEventListener('play', () => document.body.classList.add('tocando-agora'));
   player.addEventListener('pause', () => document.body.classList.remove('tocando-agora'));
+  // fotos coloridas x originais
+  const alternar = document.getElementById('alternar-cor');
+  function mostrarOriginais(orig) {
+    document.querySelectorAll('img[data-original]').forEach(i => {
+      if (!i.dataset.cor) i.dataset.cor = i.getAttribute('src');
+      i.src = orig ? i.dataset.original : i.dataset.cor;
+    });
+    document.body.classList.toggle('fotos-originais', orig);
+    alternar.textContent = orig ? alternar.dataset.verCor : alternar.dataset.verOriginal;
+    alternar.setAttribute('aria-pressed', orig);
+    try { localStorage.setItem('fotos-originais', orig ? '1' : ''); } catch (e) {}
+  }
+  alternar.addEventListener('click', () => mostrarOriginais(!document.body.classList.contains('fotos-originais')));
+  try { if (localStorage.getItem('fotos-originais')) mostrarOriginais(true); } catch (e) {}
 </script>
 
 </body>
