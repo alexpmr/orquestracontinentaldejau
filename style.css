@@ -75,6 +75,7 @@ h1 span { color: var(--creme); font-size: 1.15em; }
 .botao:hover { background: var(--ouro); color: var(--noite); }
 
 /* seções */
+section[id] { scroll-margin-top: 3rem; }
 .secao { padding: 5.5rem 1.5rem; max-width: 70rem; margin: 0 auto; }
 .escura, .creme { max-width: none; }
 .escura { background: var(--noite); color: var(--creme); }
@@ -165,14 +166,6 @@ cite {
   border: 1px solid var(--ouro); position: relative; overflow: hidden;
   box-shadow: 0 10px 30px rgba(0,0,0,.4);
 }
-.capa span {
-  position: relative; font: 400 1.7rem/1.15 var(--display); text-align: center; color: var(--creme);
-}
-.c1 { background: repeating-radial-gradient(circle at 50% 50%, var(--vinho) 0 10px, #6d1a30 10px 20px); }
-.c2 { background: repeating-linear-gradient(135deg, #1f2e5a 0 14px, #26376b 14px 28px); }
-.c3 { background: repeating-conic-gradient(from 0deg at 50% 100%, #9a7428 0 6deg, #b88c38 6deg 12deg); }
-.c3 span { color: var(--noite); }
-.c4 { background: repeating-linear-gradient(0deg, #2b2b2b 0 3px, #3a3a3a 3px 6px); }
 .meta { font: 400 .85rem/1.6 var(--rotulo); color: var(--ouro); letter-spacing: .04em; }
 .disco ol { padding-left: 1.4rem; margin: 0; font-size: 1.1rem; }
 .disco p { margin: 0 0 .8rem; }
@@ -203,3 +196,55 @@ cite {
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* fotos */
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 1rem; font-style: italic; margin-top: .6rem; text-align: center; }
+.foto-larga { margin: 3rem auto 0; max-width: 56rem; }
+.foto-larga img { border: 1px solid var(--ouro); box-shadow: 0 12px 30px rgba(0,0,0,.25); filter: sepia(.25); }
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.galeria .topo-foto img { object-position: 50% 0; }
+@media (max-width: 700px) { .galeria { grid-template-columns: 1fr; } }
+.galeria img {
+  aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--ouro);
+  filter: sepia(.2) grayscale(.2);
+}
+.galeria .g-larga { grid-column: 1 / -1; }
+.galeria .g-larga img { aspect-ratio: auto; max-height: 36rem; object-fit: contain; background: #000; }
+.galeria figcaption { color: var(--creme); }
+img.capa { width: 100%; object-fit: cover; }
+
+/* vitrola */
+.vitrola {
+  display: grid; grid-template-columns: minmax(16rem, 1fr) 1.3fr; gap: 2.5rem;
+  margin-top: 2.5rem; padding: 2rem; background: var(--noite); color: var(--creme);
+  border: 1px solid var(--ouro);
+}
+.agora { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+.disco-gira {
+  width: 12rem; height: 12rem; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--vinho) 0 18%, var(--ouro) 18% 19%, transparent 19%),
+    repeating-radial-gradient(circle, #111 0 2px, #1c1c1c 2px 4px);
+  box-shadow: 0 0 0 4px #000, 0 10px 30px rgba(0,0,0,.6);
+  animation: gira 1.8s linear infinite; animation-play-state: paused;
+}
+.tocando-agora .disco-gira { animation-play-state: running; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.tocando-rotulo { margin: 0; font: 600 .75rem var(--rotulo); letter-spacing: .3em; text-transform: uppercase; color: var(--ouro); }
+.tocando { margin: .2rem 0 1rem; font: 400 1.6rem var(--display); color: var(--ouro-claro); }
+.agora audio { width: 100%; max-width: 20rem; }
+.faixas h3 { margin-top: 1.2rem; color: var(--ouro); }
+.faixas h3:first-child { margin-top: 0; }
+.faixas ol { list-style: none; padding: 0; margin: 0; }
+.faixas li { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(212,169,78,.2); }
+.faixas button {
+  background: none; border: 0; padding: .45rem 0; cursor: pointer; text-align: left;
+  font: 400 1.15rem var(--texto); color: var(--creme);
+}
+.faixas button:hover, .faixas button.ativa { color: var(--ouro-claro); }
+.faixas button.ativa::before { content: "♪ "; color: var(--ouro); }
+.faixas span { font: 400 .8rem var(--rotulo); color: var(--ouro); }
+@media (max-width: 760px) { .vitrola { grid-template-columns: 1fr; padding: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .disco-gira { animation: none; } }
