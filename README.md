@@ -7,11 +7,13 @@ Publicado em **https://www.orquestracontinentaldejau.com.br**
 ## Estrutura
 
 - `index.html` — página única: história, números, linha do tempo, álbum de fotos, músicos, discografia e tocador de músicas
+- `en/`, `es/`, `fr/`, `it/` — a mesma página em inglês, espanhol, francês e italiano
 - `style.css` — visual inspirado nos bailes de gala dos anos dourados
 - `img/` — fotos do acervo do site antigo e capas dos discos
 - `audio/` — faixas do CD *Baile de Gala* e dos volumes 3 e 4
 - `.htaccess` — configuração do servidor: HTTPS com `www`, página 404, cache e bloqueio da pasta `.git`
 - `404.html` — página de erro
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` — ícone da aba (clave de sol)
 
 Site estático, sem build: basta abrir `index.html` no navegador.
 

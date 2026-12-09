@@ -22,7 +22,7 @@ RewriteRule ^ https://www.orquestracontinentaldejau.com.br%{REQUEST_URI} [L,R=30
   <FilesMatch "\.(css|js)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
-  <FilesMatch "\.(jpg|jpeg|png|svg|webp|mp3)$">
+  <FilesMatch "\.(jpg|jpeg|png|svg|webp|ico|mp3)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
