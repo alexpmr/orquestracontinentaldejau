@@ -1,0 +1,28 @@
+# Configuração do servidor (Hostinger / Apache / LiteSpeed)
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# O Git da Hostinger cria uma pasta .git aqui; ela não pode ficar pública.
+# Arquivos de documentação do repositório também não fazem parte do site.
+RedirectMatch 404 /\.git
+RedirectMatch 404 \.md$
+
+# Sempre https://www.orquestracontinentaldejau.com.br (com www)
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.orquestracontinentaldejau.com.br%{REQUEST_URI} [L,R=301]
+
+# Cache: página sempre revalidada; CSS/JS por 1 dia; imagens e músicas por 30 dias
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|svg|webp|mp3)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
