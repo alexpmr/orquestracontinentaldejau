@@ -2,10 +2,10 @@
 
 ## Idiomas
 - [x] Português (versão original, na raiz do site)
-- [ ] Inglês (`/en/`)
-- [ ] Espanhol (`/es/`)
-- [ ] Francês (`/fr/`)
-- [ ] Italiano (`/it/`)
+- [x] Inglês (`/en/`)
+- [x] Espanhol (`/es/`)
+- [x] Francês (`/fr/`)
+- [x] Italiano (`/it/`)
 
 Cada tradução fica numa pasta própria, com seletor de idioma no topo da página. Ao corrigir o texto em português, levar a mesma correção para as traduções.
 

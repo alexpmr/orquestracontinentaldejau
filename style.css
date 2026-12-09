@@ -253,3 +253,9 @@ img.capa { width: 100%; object-fit: cover; }
   position: relative; font: 400 1.7rem/1.15 var(--display); text-align: center; color: var(--creme);
 }
 .c4 { background: repeating-linear-gradient(0deg, #2b2b2b 0 3px, #3a3a3a 3px 6px); }
+
+/* seletor de idiomas */
+.idiomas { display: flex; gap: .2rem; margin-left: 1rem; padding-left: 1.2rem; border-left: 1px solid rgba(212,169,78,.4); }
+.topo .idiomas a { letter-spacing: .1em; padding: 0 .25rem; opacity: .65; }
+.topo .idiomas a[aria-current="page"] { opacity: 1; color: #fff; border-bottom: 1px solid var(--ouro); }
+@media (max-width: 600px) { .idiomas { margin-left: 0; padding-left: 0; border-left: 0; } }

@@ -7,6 +7,7 @@ Publicado em **https://www.orquestracontinentaldejau.com.br**
 ## Estrutura
 
 - `index.html` — página única: história, números, linha do tempo, álbum de fotos, músicos, discografia e tocador de músicas
+- `en/`, `es/`, `fr/`, `it/` — a mesma página em inglês, espanhol, francês e italiano
 - `style.css` — visual inspirado nos bailes de gala dos anos dourados
 - `img/` — fotos do acervo do site antigo e capas dos discos
 - `audio/` — faixas do CD *Baile de Gala* e dos volumes 3 e 4
