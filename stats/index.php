@@ -149,7 +149,7 @@ $rej = $kpi['vis'] ? $kpi['rej'] / $kpi['vis'] : null; $prej = $prev['vis'] ? $p
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Estatísticas de acesso — <?= h(cfg('nome')) ?></title>
-<link rel="icon" href="/assets/favicon.ico?v=2">
+<?php if (cfg('icone') !== ''): ?><link rel="icon" href="<?= h(cfg('icone')) ?>"><?php endif; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 .viz-root{--surface-1:#fff;--text-primary:#191919;--text-secondary:#666;--grid:#e6e6e6;--series-1:#257de0;--series-2:#f47230;--bar-bg:#cce3fd;
