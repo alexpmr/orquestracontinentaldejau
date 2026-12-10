@@ -1,0 +1,9 @@
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+# dados e bibliotecas nunca são servidos diretamente
+<FilesMatch "^(lib|mmdb|config)\.php$|\.(sqlite|sqlite-wal|sqlite-shm|mmdb|txt|tmp)$">
+  Require all denied
+</FilesMatch>
